@@ -59,3 +59,12 @@ La pagina non dice se i dati arrivano a livello regionale, quindi va controllata
 Il filo più concreto è: **struttura (registri AIFA) ↔ centro partecipante (OsSC) ↔ sede studio (ClinicalTrials.gov/CTIS) ↔ farmacia ospedaliera (anagrafe Ministero)**.
 
 Mancano però un identificativo comune e le coordinate, quindi il primo passo è aprire i CSV e vedere cosa hanno in comune. Un possibile passo successivo è uno script che scarichi i file, ne stampi le intestazioni e provi un primo abbinamento per nome tra strutture e centri partecipanti.
+
+
+
+
+## DATI scarto tra l'approvazione europea e lo stato italiano
+
+https://www.ema.europa.eu/en/medicines/download-medicine-data
+Presente un CSV dove è presente tra le varie cose data inizio ricerca e ultimo update 
+

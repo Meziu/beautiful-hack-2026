@@ -3,3 +3,5 @@
 - Includere info di rimborsi, esenzioni disponibili a seconda delle informazioni dell'utente
 - Generare una PEC precompilata per fare richiesta alla soluzione/ospedale
 - Aderire a soluzioni di accessibilità per persone con disabilità (come lettore del sito per la navigazione per ipovedenti, opzioni per daltonici o ad alto contrasto)
+
+
