@@ -1,0 +1,1423 @@
+{
+  "scanned_directory": "/home/andreaciliberti/Programming/Challenge/beautiful-hack-2026/datasets",
+  "scanned_at_utc": "2026-12-01T11:23:45+00:00",
+  "csv_file_count": 24,
+  "files": [
+    {
+      "file_name": "20250103_sc_approvate.csv",
+      "relative_path": "20250103_sc_approvate.csv",
+      "size_bytes": 9706525,
+      "modified_utc": "2026-12-01T10:19:27+00:00",
+      "created_utc": "2026-12-01T10:19:27+00:00",
+      "sha256": "4688ed9d8facc4b7918cda746be50bab09df8dc72ce329cea66579c40b0fc609",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 12105,
+      "column_count": 23,
+      "columns": [
+        {
+          "name": "CONDIZIONE_CLINICA_TECNICO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CONDIZIONE_CLINICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "AREA_TERAPEUTICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "TITOLO_STUDIO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "NOME_STUDIO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "NUMERO_EUDRACT",
+          "guessed_type": "text"
+        },
+        {
+          "name": "FASE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "VALUTAZIONE_AC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_VAL_AC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "VALUTAZIONE_CEC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_VAL_CEC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "ETA_PEDIATRICA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ADULTI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ANZIANI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "FEMMINE",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "MASCHI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "CENTRO_COORDINATORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "REGIONE_CENTRO_COORDINATORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CENTRO_PARTECIPANTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "REGIONE_CENTRO_PARTECIPANTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PROMOTORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CONTATTO_PROMOTORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "RICHIEDENTE",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "20250103_sc_concluse.csv",
+      "relative_path": "20250103_sc_concluse.csv",
+      "size_bytes": 7848088,
+      "modified_utc": "2026-12-01T10:19:27+00:00",
+      "created_utc": "2026-12-01T10:19:27+00:00",
+      "sha256": "45f08ff0596baf35ec96aa274a480b41ce78d4416e76965678dbdeca43fff5f3",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 9870,
+      "column_count": 33,
+      "columns": [
+        {
+          "name": "CONDIZIONE_CLINICA_TECNICO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CONDIZIONE_CLINICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "AREA_TERAPEUTICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "TITOLO_STUDIO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "NOME_STUDIO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "NUMERO_EUDRACT",
+          "guessed_type": "text"
+        },
+        {
+          "name": "FASE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "VALUTAZIONE_AC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_VAL_AC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "VALUTAZIONE_CEC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_VAL_CEC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "ETA_PEDIATRICA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ADULTI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ANZIANI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "FEMMINE",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "MASCHI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "CENTRO_COORDINATORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "REGIONE_CENTRO_COORDINATORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CENTRO_PARTECIPANTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "REGIONE_CENTRO_PARTECIPANTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PROMOTORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CONTATTO_PROMOTORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "RICHIEDENTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "SC_CONCLUSA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "DATA_CONCL_IT_REGOLARE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_CONCL_IT_ANTICIPATA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "SICUREZZA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "EFFICACIA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "QUALITA_IMP",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "SC_NON_INIZIATA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "REVOCA_AUTORIZZAZIONE",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "REVOCA_PU",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ALTRI_MOTIVI",
+          "guessed_type": "boolean"
+        }
+      ]
+    },
+    {
+      "file_name": "20250103_sc_non_approvate.csv",
+      "relative_path": "20250103_sc_non_approvate.csv",
+      "size_bytes": 584228,
+      "modified_utc": "2026-12-01T10:19:27+00:00",
+      "created_utc": "2026-12-01T10:19:27+00:00",
+      "sha256": "91fdb2fbd7111d1bc62bde6e827120e4308edb66f8d6455fd2e3e79f7854dfd9",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 793,
+      "column_count": 24,
+      "columns": [
+        {
+          "name": "CONDIZIONE_CLINICA_TECNICO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CONDIZIONE_CLINICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "AREA_TERAPEUTICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "TITOLO_STUDIO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "NOME_STUDIO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "NUMERO_EUDRACT",
+          "guessed_type": "text"
+        },
+        {
+          "name": "FASE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "VALUTAZIONE_AC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_VAL_AC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "VALUTAZIONE_CEC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DATA_VAL_CEC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "RITIRO_DOMANDA_VALUTAZIONE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "ETA_PEDIATRICA",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ADULTI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "ANZIANI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "FEMMINE",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "MASCHI",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "CENTRO_COORDINATORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "REGIONE_CENTRO_COORDINATORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CENTRO_PARTECIPANTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "REGIONE_CENTRO_PARTECIPANTE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PROMOTORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CONTATTO_PROMOTORE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "RICHIEDENTE",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "Classe-A_per_nome-commerciale_31-07-2026.csv",
+      "relative_path": "Classe-A_per_nome-commerciale_31-07-2026.csv",
+      "size_bytes": 1523904,
+      "modified_utc": "2026-12-01T10:07:53+00:00",
+      "created_utc": "2026-12-01T10:07:53+00:00",
+      "sha256": "9c6cede237dd213718595db9cdaa70660b5fc202a2a5390b065ec2e6923c5e50",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 10767,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Descrizione gruppo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Denominazione e Confezione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo al pubblico €",
+          "guessed_type": "float_decimal_comma"
+        },
+        {
+          "name": "Titolare AIC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "Codice Gruppo Equivalenza",
+          "guessed_type": "text"
+        },
+        {
+          "name": "X=in lista di trasparenza Aifa 15/7/2026",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Solo in lista di Regione:",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Metri cubi ossigeno",
+          "guessed_type": "empty"
+        }
+      ]
+    },
+    {
+      "file_name": "Classe-A_per_principio-attivo_31-07-2026.csv",
+      "relative_path": "Classe-A_per_principio-attivo_31-07-2026.csv",
+      "size_bytes": 1523904,
+      "modified_utc": "2026-12-01T10:06:18+00:00",
+      "created_utc": "2026-12-01T10:06:18+00:00",
+      "sha256": "943f2357d077c79be1b638efd4b28b7a9c8f8f5dff5b66ac6a12088f973496b1",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 10767,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Descrizione gruppo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Denominazione e Confezione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo al pubblico €",
+          "guessed_type": "float_decimal_comma"
+        },
+        {
+          "name": "Titolare AIC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "Codice Gruppo Equivalenza",
+          "guessed_type": "text"
+        },
+        {
+          "name": "X=in lista di trasparenza Aifa 15/7/2026",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Solo in lista di Regione:",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Metri cubi ossigeno",
+          "guessed_type": "empty"
+        }
+      ]
+    },
+    {
+      "file_name": "Classe-H_per_nome-commerciale_31-07-2026.csv",
+      "relative_path": "Classe-H_per_nome-commerciale_31-07-2026.csv",
+      "size_bytes": 399241,
+      "modified_utc": "2026-12-01T10:08:01+00:00",
+      "created_utc": "2026-12-01T10:08:01+00:00",
+      "sha256": "cac76337feb6b5b6cf0c8555795c92c07660068b8b4819da0d49b2ddebe3e6c5",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 2497,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Descrizione gruppo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Denominazione e Confezione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo al pubblico €",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo Ex-factory €",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo massimo di cessione €",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Titolare AIC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Codice AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "Codice Gruppo Equivalenza",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Metri cubi ossigeno",
+          "guessed_type": "empty"
+        }
+      ]
+    },
+    {
+      "file_name": "Classe-H_per_principio-attivo_31-07-2026.csv",
+      "relative_path": "Classe-H_per_principio-attivo_31-07-2026.csv",
+      "size_bytes": 399241,
+      "modified_utc": "2026-12-01T10:07:56+00:00",
+      "created_utc": "2026-12-01T10:07:56+00:00",
+      "sha256": "a54a787045ab9792fda1f45964fd4261d31446368c9acfa234afa60c6e165713",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 2497,
+      "column_count": 10,
+      "columns": [
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Descrizione gruppo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Denominazione e Confezione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo al pubblico €",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo Ex-factory €",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Prezzo massimo di cessione €",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Titolare AIC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Codice AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "Codice Gruppo Equivalenza",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Metri cubi ossigeno",
+          "guessed_type": "empty"
+        }
+      ]
+    },
+    {
+      "file_name": "Elenco_Registri_PT_attivi_19.11.2026.csv",
+      "relative_path": "Elenco_Registri_PT_attivi_19.11.2026.csv",
+      "size_bytes": 297634,
+      "modified_utc": "2026-12-01T10:00:26+00:00",
+      "created_utc": "2026-12-01T10:00:26+00:00",
+      "sha256": "7e860e1061889a81e9f03f75b2cc8367857b37683c91abde647d2e8b081273e4",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 376,
+      "column_count": 15,
+      "columns": [
+        {
+          "name": "Scheda",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Farmaco",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Codice ATC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indicazione autorizzata",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indicazione rimborsata",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Patologia",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Tipologia di Monitoraggio",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Stato del Monitoraggio",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Area terapeutica",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data inizio monitoraggio",
+          "guessed_type": "date/datetime"
+        },
+        {
+          "name": "Tipologia MEA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Stato MEA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data inizio MEA",
+          "guessed_type": "date/datetime"
+        },
+        {
+          "name": "Data fine validità MEA",
+          "guessed_type": "date/datetime"
+        }
+      ],
+      "blank_rows": 31
+    },
+    {
+      "file_name": "Elenco_Registri_PT_chiusi_02.11.2026.csv",
+      "relative_path": "Elenco_Registri_PT_chiusi_02.11.2026.csv",
+      "size_bytes": 274798,
+      "modified_utc": "2026-12-01T10:00:35+00:00",
+      "created_utc": "2026-12-01T10:00:35+00:00",
+      "sha256": "e8dba58d24b9b384abd72ec0ecc6f2c6a87b78ebe770d5fab032050f7e5c53eb",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 360,
+      "column_count": 16,
+      "columns": [
+        {
+          "name": "Scheda",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Farmaco",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Codice ATC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indicazione autorizzata",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indicazione rimborsata",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Patologia",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Tipologia di Monitoraggio",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Stato del Monitoraggio",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Area terapeutica",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data inizio monitoraggio",
+          "guessed_type": "date/datetime"
+        },
+        {
+          "name": "Data termine monitoraggio",
+          "guessed_type": "date/datetime"
+        },
+        {
+          "name": "Tipologia MEA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Stato MEA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data inizio MEA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data fine validità MEA",
+          "guessed_type": "text"
+        }
+      ],
+      "blank_rows": 62
+    },
+    {
+      "file_name": "Lista-farmaci-orfani-2025.csv",
+      "relative_path": "Lista-farmaci-orfani-2025.csv",
+      "size_bytes": 8393721,
+      "modified_utc": "2026-12-01T10:15:30+00:00",
+      "created_utc": "2026-12-01T10:15:30+00:00",
+      "sha256": "7e82383aeda5e991e3948705cedba864cd12d27c51b24376077afd51b9dd27da",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 116,
+      "column_count": 7,
+      "columns": [
+        {
+          "name": "Descrizione farmaco",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data inizio reg",
+          "guessed_type": "text"
+        },
+        {
+          "name": "AIC 6 digit",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "ATC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Classe",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data fine",
+          "guessed_type": "text"
+        }
+      ],
+      "blank_rows": 1048417
+    },
+    {
+      "file_name": "OFFICINE_API_GIUGNO_2025.csv",
+      "relative_path": "OFFICINE_API_GIUGNO_2025.csv",
+      "size_bytes": 39039,
+      "modified_utc": "2026-12-01T10:19:17+00:00",
+      "created_utc": "2026-12-01T10:19:17+00:00",
+      "sha256": "fa1ffd188143309609132bffbec637f320d0b9536db7e08f0ba211004048c546",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "preamble_rows_skipped": 1,
+      "preamble_text": [
+        "Elenco delle officine autorizzate/registrate alla produzione/importazione di sostanze attive aggiornato al 30 giugno 2025"
+      ],
+      "row_count": 290,
+      "column_count": 2,
+      "columns": [
+        {
+          "name": "Denominazione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indirizzo",
+          "guessed_type": "text"
+        }
+      ],
+      "blank_rows": 4
+    },
+    {
+      "file_name": "PA_confezioni.csv",
+      "relative_path": "PA_confezioni.csv",
+      "size_bytes": 11609653,
+      "modified_utc": "2026-12-01T10:06:06+00:00",
+      "created_utc": "2026-12-01T10:06:06+00:00",
+      "sha256": "0bf6ce8fdba6722a65a2d00efe96ddc7af7e65b429244abee9c53c48951613bd",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 340245,
+      "column_count": 4,
+      "columns": [
+        {
+          "name": "CODICE_AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "PRINCIPIO_ATTIVO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "QUANTITA",
+          "guessed_type": "float"
+        },
+        {
+          "name": "UNITA_MISURA",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "Strutture_registri_regioni_2026-11-27.csv",
+      "relative_path": "Strutture_registri_regioni_2026-11-27.csv",
+      "size_bytes": 63078466,
+      "modified_utc": "2026-12-01T10:00:22+00:00",
+      "created_utc": "2026-12-01T10:00:22+00:00",
+      "sha256": "1179637ceef0edde1463e3cd24683bf786c316d01b256443321c98d52fc26991",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 162114,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "Medicinale",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Descrizione sintetica patologia",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indicazione terapeutica rimborsata",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Struttura sanitaria abilitata",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Regione",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "atc.csv",
+      "relative_path": "atc.csv",
+      "size_bytes": 198682,
+      "modified_utc": "2026-12-01T10:06:09+00:00",
+      "created_utc": "2026-12-01T10:06:09+00:00",
+      "sha256": "8c33d2f39d0bcba45e989f1c7b761c7677121029cdcdf27deeb881fd4da73919",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 7222,
+      "column_count": 2,
+      "columns": [
+        {
+          "name": "CODICE_ATC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DESCRIZIONE",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "confezioni_fornitura.csv",
+      "relative_path": "confezioni_fornitura.csv",
+      "size_bytes": 82557487,
+      "modified_utc": "2026-12-01T10:01:27+00:00",
+      "created_utc": "2026-12-01T10:01:27+00:00",
+      "sha256": "cc02b7abd3fea7b370cfa3e46fc852bf495538909db7d5225b7a8242edbca890",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 160119,
+      "column_count": 15,
+      "columns": [
+        {
+          "name": "CODICE_AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "COD_FARMACO",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "COD_CONFEZIONE",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "DENOMINAZIONE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "DESCRIZIONE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CODICE_DITTA",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "RAGIONE_SOCIALE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "STATO_AMMINISTRATIVO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "TIPO_PROCEDURA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "FORMA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "CODICE_ATC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PA_ASSOCIATI",
+          "guessed_type": "text"
+        },
+        {
+          "name": "FORNITURA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "LINK_FI",
+          "guessed_type": "text"
+        },
+        {
+          "name": "LINK_RCP",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "dati2024_04.12.2025.csv",
+      "relative_path": "dati2024_04.12.2025.csv",
+      "size_bytes": 31895365,
+      "modified_utc": "2026-12-01T10:15:40+00:00",
+      "created_utc": "2026-12-01T10:15:40+00:00",
+      "sha256": "a7ccd6b30a10fdec78d4ad53d3da1b24c0d87130de54adba309462f220f059eb",
+      "encoding": "cp1252",
+      "delimiter": "|",
+      "has_header_guess": true,
+      "row_count": 177749,
+      "column_count": 17,
+      "columns": [
+        {
+          "name": "anno",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "mese",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "codreg",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "regione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "classe",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc1",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc1",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc2",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc2",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc3",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc3",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc4",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc4",
+          "guessed_type": "text"
+        },
+        {
+          "name": "numero_confezioni_traccia",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "spesa_flusso_tracciabilita",
+          "guessed_type": "float"
+        },
+        {
+          "name": "numero_confezioni_convenzionata",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "spesa_convenzionata",
+          "guessed_type": "float"
+        }
+      ]
+    },
+    {
+      "file_name": "dati_2025_260514.csv",
+      "relative_path": "dati_2025_260514.csv",
+      "size_bytes": 31904892,
+      "modified_utc": "2026-12-01T10:19:27+00:00",
+      "created_utc": "2026-12-01T10:19:27+00:00",
+      "sha256": "abdc5bbb09a486b01808ed9a0de115bff27cb10554f37dcba9a88da598573911",
+      "encoding": "cp1252",
+      "delimiter": "|",
+      "has_header_guess": true,
+      "row_count": 177635,
+      "column_count": 17,
+      "columns": [
+        {
+          "name": "anno",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "mese",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "codreg",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "regione",
+          "guessed_type": "text"
+        },
+        {
+          "name": "classe",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc1",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc1",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc2",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc2",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc3",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc3",
+          "guessed_type": "text"
+        },
+        {
+          "name": "atc4",
+          "guessed_type": "text"
+        },
+        {
+          "name": "descrizione_atc4",
+          "guessed_type": "text"
+        },
+        {
+          "name": "numero_confezioni_traccia",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "spesa_flusso_tracciabilita",
+          "guessed_type": "float"
+        },
+        {
+          "name": "numero_confezioni_convenzionata",
+          "guessed_type": "integer"
+        },
+        {
+          "name": "spesa_convenzionata",
+          "guessed_type": "float"
+        }
+      ]
+    },
+    {
+      "file_name": "elenco-farmaci-MR-l648_25.11.2026.csv",
+      "relative_path": "elenco-farmaci-MR-l648_25.11.2026.csv",
+      "size_bytes": 60639,
+      "modified_utc": "2026-12-01T10:08:07+00:00",
+      "created_utc": "2026-12-01T10:08:07+00:00",
+      "sha256": "159d083e4b1e15e1179ca9960912bcf26f7371b56d6f260b6b68303f0cd3b99d",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "preamble_rows_skipped": 2,
+      "preamble_text": [
+        "ELENCO FARMACI EROGABILI A TOTALE CARICO DEL S.S.N. AI SENSI DELLA LEGGE 648/96 E RELATIVE INDICAZIONI TERAPEUTICHE",
+        "Aggiornamento 25 novembre 2026"
+      ],
+      "row_count": 197,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "LINK DETERMINAZIONE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "RETTIFICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PRINCIPIO ATTIVO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "INDICAZIONE TERAPEUTICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "GAZZETTA UFFICIALE",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "elenco_medicinali_carenti.csv",
+      "relative_path": "elenco_medicinali_carenti.csv",
+      "size_bytes": 906433,
+      "modified_utc": "2026-12-01T10:08:04+00:00",
+      "created_utc": "2026-12-01T10:08:04+00:00",
+      "sha256": "781d9b0eb5b8464ce68cf77037ec54523b162a5018bd37abb3766956cd88b4e5",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "preamble_rows_skipped": 2,
+      "preamble_text": [
+        "NB: I medicinali carenti, per i quali il Titolare AIC non abbia provveduto a comunicare la data effettiva di fine carenza, continueranno ad essere presenti nella “Lista dei farmaci temporaneamente carenti”, anche oltre la “data di fine presunta” inizialmente comunicata e indicata nella presente list",
+        "Elenco dei farmaci carenti aggiornato al 27/11/2026"
+      ],
+      "row_count": 2537,
+      "column_count": 13,
+      "columns": [
+        {
+          "name": "Nome medicinale",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Codice AIC",
+          "guessed_type": "integer_with_leading_zeros"
+        },
+        {
+          "name": "Principio attivo",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Forma farmaceutica e dosaggio",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Titolare AIC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Data inizio",
+          "guessed_type": "date/datetime"
+        },
+        {
+          "name": "Fine presunta",
+          "guessed_type": "date/datetime"
+        },
+        {
+          "name": "Equivalente",
+          "guessed_type": "boolean"
+        },
+        {
+          "name": "Motivazioni",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Suggerimenti/Indicazioni AIFA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Nota AIFA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Classe di rimborsabilità",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Codice ATC",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "glossario_etichette.csv",
+      "relative_path": "glossario_etichette.csv",
+      "size_bytes": 3359,
+      "modified_utc": "2026-12-01T10:01:14+00:00",
+      "created_utc": "2026-12-01T10:01:14+00:00",
+      "sha256": "4d2de35221d08e8ba0358dd1c4723e4bcbf435fb3422d7991adb6173683775a8",
+      "encoding": "utf-8-sig",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 34,
+      "column_count": 2,
+      "columns": [
+        {
+          "name": "ETICHETTA DEL CAMPO VISISBILE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "GLOSSARIO",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "lista-farmaci-malattie-rare_25.11.2026.csv",
+      "relative_path": "lista-farmaci-malattie-rare_25.11.2026.csv",
+      "size_bytes": 28465,
+      "modified_utc": "2026-12-01T10:08:11+00:00",
+      "created_utc": "2026-12-01T10:08:11+00:00",
+      "sha256": "436aa21accd7d34c876fe34096d4a4239280a188c1563eb61d2cf228a71d61a5",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "preamble_rows_skipped": 2,
+      "preamble_text": [
+        "LISTA FARMACI MALATTIE RARE",
+        "Aggiornamento 25 novembre 2026"
+      ],
+      "row_count": 94,
+      "column_count": 5,
+      "columns": [
+        {
+          "name": "LINK DETERMINAZIONE",
+          "guessed_type": "text"
+        },
+        {
+          "name": "RETTIFICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PRINCIPIO ATTIVO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "INDICAZIONE TERAPEUTICA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "GAZZETTA UFFICIALE",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "officine_autorizzate_gas_medicali_30.06.2026.csv",
+      "relative_path": "officine_autorizzate_gas_medicali_30.06.2026.csv",
+      "size_bytes": 25284,
+      "modified_utc": "2026-12-01T10:19:11+00:00",
+      "created_utc": "2026-12-01T10:19:11+00:00",
+      "sha256": "441021faeca9f185e3f687375430aec9474b24ea46a94edf99f1b7cce942d443",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 132,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "AZIENDA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "INDIRIZZO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PROV",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "officine_autorizzate_medicinali_30.06.2026.csv",
+      "relative_path": "officine_autorizzate_medicinali_30.06.2026.csv",
+      "size_bytes": 2234604,
+      "modified_utc": "2026-12-01T10:16:00+00:00",
+      "created_utc": "2026-12-01T10:16:00+00:00",
+      "sha256": "0274d63a1f2f1a1350f0e98d84858ab9036447191c91798ef1f1b27d0891e205",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "row_count": 271,
+      "column_count": 3,
+      "columns": [
+        {
+          "name": "AZIENDA",
+          "guessed_type": "text"
+        },
+        {
+          "name": "INDIRIZZO",
+          "guessed_type": "text"
+        },
+        {
+          "name": "PROV.",
+          "guessed_type": "text"
+        }
+      ]
+    },
+    {
+      "file_name": "programmi_uso_compassionevole_05.11.2026.csv",
+      "relative_path": "programmi_uso_compassionevole_05.11.2026.csv",
+      "size_bytes": 46660,
+      "modified_utc": "2026-12-01T10:08:21+00:00",
+      "created_utc": "2026-12-01T10:08:21+00:00",
+      "sha256": "6d72f510d6777950a6afa1aac944ce4fb87ad5e4b12c63e52dca1d6ccf971e7e",
+      "encoding": "cp1252",
+      "delimiter": ";",
+      "has_header_guess": true,
+      "preamble_rows_skipped": 2,
+      "preamble_text": [
+        "LISTA PROGRAMMI DI USO TERAPEUTICO",
+        "Aggiornamento 05 novembre 2026"
+      ],
+      "row_count": 146,
+      "column_count": 6,
+      "columns": [
+        {
+          "name": "Azienda Farmaceutica",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Principio attivo (Nome commerciale)",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Indicazione terapeutica",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Inizio Programma UC",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Stato del programma (Aperto/Chiuso)",
+          "guessed_type": "text"
+        },
+        {
+          "name": "Note",
+          "guessed_type": "empty"
+        }
+      ]
+    }
+  ]
+}
