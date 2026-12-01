@@ -1,56 +1,74 @@
-# sv
+# NewPath
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+An accessible proof of concept for finding clinical trials near you. The visual language is a
+clean, Lilly-inspired editorial system: signature red, warm neutral surfaces, soft gloss, and
+generous rounding.
 
-## Creating a project
+> Demo data only. NewPath is not medical advice.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## What is included
 
-```sh
-# create a new project
-npx sv create my-app
+- **Trial search demo** with quick suggestions and live status announcements.
+- **Map component** built on Leaflet + OpenStreetMap, with numbered markers, a route, keyboard
+  panning, and a text list of every site.
+- **Phone card** with a `tel:` link and a copy-to-clipboard action.
+- **Calendar card** that generates Google Calendar links and downloadable `.ics` files for Apple
+  Calendar / Outlook, including a reminder alarm.
+- **Accessibility panel** available from every screen.
+
+## Accessibility
+
+The control panel is opened from the header button or the footer link.
+
+- **Text size** — compact, default, large, and extra large. The entire UI scales with rem-based
+  spacing, and components use wrapping/flexible layouts so they reflow instead of overlapping.
+- **Colorblind-safe palettes** — deuteranopia, protanopia, tritanopia, and a high-contrast dark
+  palette. Every palette is built from high-contrast pairs (4.5:1 or better for text).
+- **Keyboard support** — native radio groups support arrow keys; every control is tabbable; focus
+  rings are always visible; `Esc` closes the accessibility panel; `/` jumps to the trial search.
+- **Motion control** — respects `prefers-reduced-motion` and includes an override switch.
+- **Screen readers** — semantic landmarks, labels, live regions for status messages, and a text
+  fallback for the map.
+- **Voice narration** is intentionally marked “coming soon”; the UI is not shipping a fake
+  voiceover feature.
+
+Preferences are stored in `localStorage` and applied by a tiny inline script in `src/app.html`
+before first paint, so there is no flash of default styling.
+
+## Components
+
+```svelte
+<script>
+  import Map from '#lib/components/Map.svelte';
+  import PhoneCard from '#lib/components/PhoneCard.svelte';
+  import CalendarCard from '#lib/components/CalendarCard.svelte';
+</script>
 ```
 
-To recreate this project with the same configuration:
+The reusable components live in `src/lib/components`:
 
-```sh
-# recreate this project
-bun x sv@1.7.1 create --template minimal --types ts --install bun new-path
-```
-
-## Adding features
-
-Add features to your project with `sv add`:
-
-```sh
-npx sv add
-```
-
-For example, to add Tailwind CSS:
-
-```sh
-npx sv add tailwindcss
-```
+| Component | Purpose |
+| --- | --- |
+| `Map.svelte` | Leaflet map with points, route, numbered markers, and a screen-reader-friendly site list |
+| `PhoneCard.svelte` | Accessible phone number box with call and copy actions |
+| `CalendarCard.svelte` | Google Calendar link + `.ics` download for Apple Calendar / Outlook |
+| `ChoiceGroup.svelte` | Native radio-based segmented control (arrow keys work automatically) |
+| `AccessibilityPanel.svelte` | Text size, palettes, motion, keyboard help, and reset |
+| `Button.svelte` / `Card.svelte` | Glossy, theme-aware primitives |
 
 ## Developing
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
 ```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
+bun install
+bun run dev
 ```
 
-## Building
-
-To create a production version of your app:
+Type-check and build:
 
 ```sh
-npm run build
+bun run check
+bun run build
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+The project uses Svelte 5 runes, SvelteKit, Tailwind CSS 4, daisyUI 5, Leaflet, and
+`@lucide/svelte`.
