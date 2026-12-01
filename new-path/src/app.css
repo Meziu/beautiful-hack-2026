@@ -4,10 +4,10 @@
 }
 
 /* ---------------------------------------------------------------------------
-   NewPath theme
-   A warm, Lilly-inspired editorial palette: signature red, clean surfaces,
-   soft gloss, and generous rounding. Everything is token-driven so the
-   accessibility palette switcher can retune the whole UI at once.
+   NewPath — Calm Clinical Design
+   Carta calda, inchiostro antracite, una sola colonna, nessun effetto
+   decorativo. I token cambiano insieme quando si attiva alto contrasto o
+   modalità daltonismo.
    ------------------------------------------------------------------------- */
 @plugin "daisyui/theme" {
   name: "newpath";
@@ -15,183 +15,129 @@
   color-scheme: light;
 
   --color-base-100: #ffffff;
-  --color-base-200: #f7f5f3;
-  --color-base-300: #e8e3df;
-  --color-base-content: #23201f;
+  --color-base-200: #f8fafc;
+  --color-base-300: #cbd5e1;
+  --color-base-content: #0f172a;
 
-  --color-primary: #c8102e;
+  --color-primary: #0b5ed7;
   --color-primary-content: #ffffff;
-  --color-secondary: #2b2b2b;
+  --color-secondary: #0f172a;
   --color-secondary-content: #ffffff;
-  --color-accent: #0b6e75;
+  --color-accent: #b45309;
   --color-accent-content: #ffffff;
-  --color-neutral: #2a2a2a;
+  --color-neutral: #0f172a;
   --color-neutral-content: #ffffff;
 
-  --color-info: #1d4ed8;
+  --color-info: #0b5ed7;
   --color-info-content: #ffffff;
   --color-success: #166534;
   --color-success-content: #ffffff;
-  --color-warning: #854d0e;
+  --color-warning: #b45309;
   --color-warning-content: #ffffff;
   --color-error: #b91c1c;
   --color-error-content: #ffffff;
 
-  --radius-selector: 999px;
-  --radius-field: 999px;
-  --radius-box: 1.25rem;
+  --radius-selector: 0.5rem;
+  --radius-field: 0.5rem;
+  --radius-box: 0.75rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
-  --border: 1px;
+  --border: 1.5px;
   --depth: 0;
   --noise: 0;
 }
 
-/* ---------------------------------------------------------------------------
-   Accessibility tokens
-   ------------------------------------------------------------------------- */
 :root {
-  --text-scale: 1;
-  --focus-ring: #005fcc;
+  --header-h: 6rem;
+  --focus-ring: #0b5ed7;
 }
 
 html {
-  /* rem-based scaling lets every component grow together instead of
-     overlapping when someone asks for larger text. */
-  font-size: calc(100% * var(--text-scale));
+  font-size: 18px;
+  line-height: 1.6;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
 }
 
-html[data-text-size="sm"] {
-  --text-scale: 0.9;
-}
-
 html[data-text-size="md"] {
-  --text-scale: 1;
+  font-size: 18px;
 }
 
 html[data-text-size="lg"] {
-  --text-scale: 1.125;
+  font-size: 21px;
 }
 
 html[data-text-size="xl"] {
-  --text-scale: 1.25;
+  font-size: 24px;
 }
 
-/* Colorblind-safe palettes. All primary/accent pairs keep at least 4.5:1
-   contrast with their content color. */
-html[data-palette="deuteranopia"] {
-  --color-primary: #005ab5;
+html[data-contrast="high"] {
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #ffffff;
+  --color-base-300: #000000;
+  --color-base-content: #000000;
+  --color-primary: #000000;
   --color-primary-content: #ffffff;
-  --color-secondary: #2f3b46;
+  --color-secondary: #000000;
   --color-secondary-content: #ffffff;
-  --color-accent: #9a4a00;
+  --color-accent: #000000;
   --color-accent-content: #ffffff;
-  --color-neutral: #24303c;
+  --color-neutral: #000000;
   --color-neutral-content: #ffffff;
-  --color-info: #005ab5;
+  --color-info: #000000;
   --color-info-content: #ffffff;
-  --color-success: #007a5e;
+  --color-success: #000000;
   --color-success-content: #ffffff;
-  --color-warning: #7a5c00;
+  --color-warning: #000000;
   --color-warning-content: #ffffff;
-  --color-error: #b23a00;
+  --color-error: #000000;
   --color-error-content: #ffffff;
-  --focus-ring: #005ab5;
+  --focus-ring: #000000;
 }
 
-html[data-palette="protanopia"] {
-  --color-primary: #004e8c;
-  --color-primary-content: #ffffff;
-  --color-secondary: #353535;
-  --color-secondary-content: #ffffff;
-  --color-accent: #6a3d9a;
-  --color-accent-content: #ffffff;
-  --color-neutral: #252525;
-  --color-neutral-content: #ffffff;
-  --color-info: #004e8c;
-  --color-info-content: #ffffff;
-  --color-success: #006b5b;
-  --color-success-content: #ffffff;
-  --color-warning: #7a5c00;
-  --color-warning-content: #ffffff;
-  --color-error: #a33a00;
-  --color-error-content: #ffffff;
-  --focus-ring: #004e8c;
+html[data-colorblind="true"] {
+  --color-primary: #0b5ed7;
+  --color-accent: #b45309;
+  --color-warning: #b45309;
+  --color-error: #b45309;
+  --color-success: #0b5ed7;
+  --focus-ring: #0b5ed7;
 }
 
-html[data-palette="tritanopia"] {
-  --color-primary: #a3125b;
-  --color-primary-content: #ffffff;
-  --color-secondary: #2b2b2b;
-  --color-secondary-content: #ffffff;
-  --color-accent: #0072b2;
-  --color-accent-content: #ffffff;
-  --color-neutral: #252525;
-  --color-neutral-content: #ffffff;
-  --color-info: #0072b2;
-  --color-info-content: #ffffff;
-  --color-success: #006b5b;
-  --color-success-content: #ffffff;
-  --color-warning: #7a5c00;
-  --color-warning-content: #ffffff;
-  --color-error: #b23a00;
-  --color-error-content: #ffffff;
-  --focus-ring: #a3125b;
+/* L'alto contrasto resta nero su bianco anche con la modalità daltonismo. */
+html[data-contrast="high"][data-colorblind="true"] {
+  --color-primary: #000000;
+  --color-accent: #000000;
+  --color-warning: #000000;
+  --color-error: #000000;
+  --color-success: #000000;
+  --focus-ring: #000000;
 }
 
-html[data-palette="high-contrast"] {
-  color-scheme: dark;
-  --color-base-100: #080808;
-  --color-base-200: #111111;
-  --color-base-300: #4d4d4d;
-  --color-base-content: #ffffff;
-
-  --color-primary: #ffd400;
-  --color-primary-content: #141000;
-  --color-secondary: #ffffff;
-  --color-secondary-content: #000000;
-  --color-accent: #7dd3fc;
-  --color-accent-content: #001018;
-  --color-neutral: #ffffff;
-  --color-neutral-content: #000000;
-  --color-info: #93c5fd;
-  --color-info-content: #001018;
-  --color-success: #4ade80;
-  --color-success-content: #00140a;
-  --color-warning: #fde047;
-  --color-warning-content: #1a1300;
-  --color-error: #ff8080;
-  --color-error-content: #1a0000;
-  --focus-ring: #ffd400;
-}
-
-/* ---------------------------------------------------------------------------
-   Base
-   ------------------------------------------------------------------------- */
 body {
   min-height: 100vh;
   overflow-x: hidden;
   overflow-wrap: break-word;
   background: var(--color-base-200);
   color: var(--color-base-content);
-  font-family: "Source Sans 3 Variable", "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
-  font-optical-sizing: auto;
-  text-rendering: optimizeLegibility;
+  font-family: "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: color-mix(in oklab, var(--color-primary) 26%, transparent);
+  background: #bfdbfe;
+  color: #0f172a;
 }
 
 :where(h1, h2, h3, h4, h5, h6) {
   overflow-wrap: anywhere;
   text-wrap: balance;
+  line-height: 1.2;
 }
 
-:where(p, li, dd, dt, label, a, button) {
+:where(p, li, dd, dt, label, a, button, input, textarea, select) {
   overflow-wrap: break-word;
 }
 
@@ -199,12 +145,7 @@ body {
   max-width: 100%;
 }
 
-:where(#main, #trials, #map, #trial-list, #accessibility) {
-  scroll-margin-block: 6rem;
-}
-
-/* Keep focus visible everywhere, including inside daisyUI components. */
-:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible,
 .btn:focus-visible,
 .input:focus-visible,
 .select:focus-visible,
@@ -217,16 +158,14 @@ body {
   position: fixed;
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
-  z-index: 100;
+  z-index: 200;
   transform: translateY(-200%);
-  border-radius: 999px;
-  background: var(--color-primary);
-  color: var(--color-primary-content);
-  padding: 0.7rem 1rem;
+  border: 2px solid var(--color-primary);
+  border-radius: 0.5rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  padding: 0.75rem 1rem;
   font-weight: 700;
-  text-decoration: none;
-  box-shadow: 0 14px 30px -14px color-mix(in oklab, var(--color-primary) 80%, transparent);
-  transition: transform 0.15s ease;
 }
 
 .skip-link:focus,
@@ -234,634 +173,430 @@ body {
   transform: translateY(0);
 }
 
-.top-accent {
-  height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--color-primary),
-    color-mix(in oklab, var(--color-primary) 35%, var(--color-accent)),
-    var(--color-accent)
-  );
-}
-
 /* ---------------------------------------------------------------------------
-   Chrome
+   Barra accessibilità permanente
    ------------------------------------------------------------------------- */
-.site-header {
-  background: color-mix(in oklab, var(--color-base-100) 88%, transparent);
-  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  backdrop-filter: blur(14px) saturate(1.25);
-  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+.a11y-bar {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  border-bottom: 3px solid var(--color-base-content);
+  background: var(--color-base-100);
 }
 
-.site-footer {
-  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  background: color-mix(in oklab, var(--color-base-100) 70%, transparent);
-}
-
-.brand {
-  display: inline-flex;
-  min-width: 0;
+.a11y-bar__inner {
+  display: flex;
+  max-width: 80rem;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.7rem;
-  border-radius: 0.9rem;
-  color: var(--color-base-content);
-  text-decoration: none;
+  gap: 0.75rem;
+  margin-inline: auto;
+  padding: 0.6rem 1rem;
 }
 
-.brand-mark {
-  display: grid;
-  flex: none;
-  width: 2.6rem;
-  height: 2.6rem;
-  place-items: center;
-  border-radius: 0.85rem;
-  color: #ffffff;
-  background:
-    linear-gradient(180deg, rgb(255 255 255 / 0.22), transparent 52%),
-    linear-gradient(
-      160deg,
-      color-mix(in oklab, var(--color-primary) 90%, white),
-      var(--color-primary) 52%,
-      color-mix(in oklab, var(--color-primary) 84%, black)
-    );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.32),
-    0 10px 20px -13px color-mix(in oklab, var(--color-primary) 75%, transparent);
-}
-
-.brand-copy {
-  display: grid;
+.a11y-group {
+  display: flex;
   min-width: 0;
-  line-height: 1.04;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.brand-name {
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-.brand-tag {
+.a11y-group__label {
   font-size: 0.72rem;
-  color: color-mix(in oklab, var(--color-base-content) 60%, transparent);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.brand:hover .brand-name {
-  color: var(--color-primary);
+.a11y-control {
+  display: inline-flex;
+  min-width: 48px;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border: 2px solid var(--color-base-content);
+  border-radius: 0.5rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  padding: 0.4rem 0.7rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
 }
 
-.nav-link {
+.a11y-control:hover {
+  background: var(--color-base-200);
+}
+
+.a11y-control[aria-pressed="true"],
+.a11y-control[aria-checked="true"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.a11y-bar__brand {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  padding: 0.45rem 0.7rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: color-mix(in oklab, var(--color-base-content) 72%, transparent);
+  gap: 0.5rem;
+  margin-inline-end: auto;
+  font-weight: 700;
   text-decoration: none;
-}
-
-.nav-link:hover,
-.nav-link:focus-visible {
-  background: color-mix(in oklab, var(--color-primary) 8%, transparent);
-  color: var(--color-primary);
+  color: var(--color-base-content);
 }
 
 /* ---------------------------------------------------------------------------
-   Surfaces & buttons
+   Navigazione fissa
    ------------------------------------------------------------------------- */
-.gloss-card {
-  position: relative;
-  background:
-    radial-gradient(
-      44rem 20rem at 8% -18%,
-      color-mix(in oklab, var(--color-primary) 6%, transparent),
-      transparent 68%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--color-base-100) 96%, white),
-      var(--color-base-100) 44%
-    );
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.72),
-    0 22px 50px -36px color-mix(in oklab, var(--color-base-content) 55%, transparent),
-    0 2px 8px -5px color-mix(in oklab, var(--color-base-content) 20%, transparent);
+.main-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 90;
+  border-top: 3px solid var(--color-base-content);
+  background: var(--color-base-100);
+  padding: 0.6rem;
+  padding-bottom: max(0.6rem, env(safe-area-inset-bottom));
 }
 
-.gloss-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: 1px;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    color-mix(in oklab, white 85%, transparent),
-    transparent
-  );
+.main-nav__list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.hero-glow {
-  position: relative;
-  isolation: isolate;
-  background:
-    radial-gradient(
-      70rem 30rem at 12% -12%,
-      color-mix(in oklab, var(--color-primary) 16%, transparent),
-      transparent 62%
-    ),
-    radial-gradient(
-      40rem 24rem at 100% 0%,
-      color-mix(in oklab, var(--color-accent) 12%, transparent),
-      transparent 60%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--color-base-100) 88%, white),
-      var(--color-base-100)
-    );
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.85),
-    0 34px 70px -48px color-mix(in oklab, var(--color-base-content) 55%, transparent);
+.main-nav__link {
+  display: flex;
+  min-height: 60px;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  border: 2px solid transparent;
+  border-radius: 0.5rem;
+  color: var(--color-base-content);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  padding: 0.4rem 0.2rem;
 }
 
-.hero-title {
-  font-size: clamp(2.1rem, 4.5vw + 1rem, 3.7rem);
-  line-height: 1.03;
-  letter-spacing: -0.035em;
+.main-nav__link:hover {
+  background: var(--color-base-200);
+  border-color: var(--color-base-content);
+}
+
+.main-nav__link[aria-current="page"] {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
+}
+
+.app-main {
+  min-width: 0;
+  padding: 1.25rem 1rem 7rem;
+}
+
+.app-content {
+  display: grid;
+  width: 100%;
+  max-width: 56rem;
+  gap: 1.25rem;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .app-body {
+    display: flex;
+    align-items: flex-start;
+  }
+
+  .main-nav {
+    position: sticky;
+    top: var(--header-h);
+    right: auto;
+    bottom: auto;
+    left: auto;
+    z-index: 40;
+    width: 15rem;
+    flex: none;
+    align-self: flex-start;
+    min-height: calc(100vh - var(--header-h));
+    border-top: 0;
+    border-right: 3px solid var(--color-base-content);
+    padding: 1rem 0.75rem;
+  }
+
+  .main-nav__list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .main-nav__link {
+    min-height: 64px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 0.8rem;
+    font-size: 0.95rem;
+    text-align: left;
+  }
+
+  .app-main {
+    padding: 2rem 2rem 4rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Superfici e tipografia
+   ------------------------------------------------------------------------- */
+.gloss-card,
+.panel {
+  border: 1.5px solid color-mix(in oklab, var(--color-base-content) 28%, transparent);
+  border-radius: 0.75rem;
+  background: var(--color-base-100);
+  box-shadow: none;
 }
 
 .eyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  margin: 0;
   font-size: 0.72rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-primary);
 }
 
-/* Let button labels wrap instead of clipping when text is enlarged. */
-.btn:not(.btn-circle):not(.btn-square) {
-  height: auto;
-  min-height: var(--size, 2.5rem);
-  white-space: normal;
+.icon-tile {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: none;
+  place-items: center;
+  border: 2px solid var(--color-base-content);
+  border-radius: 0.5rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
 }
 
+.lead {
+  font-size: 1.05rem;
+  color: color-mix(in oklab, var(--color-base-content) 78%, transparent);
+}
+
+.muted {
+  color: color-mix(in oklab, var(--color-base-content) 74%, transparent);
+}
+
+.divider-line {
+  height: 1px;
+  border: 0;
+  background: color-mix(in oklab, var(--color-base-content) 22%, transparent);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 2px solid var(--color-base-content);
+  border-radius: 0.5rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  padding: 0.35rem 0.6rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.pill--info {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.pill--warning {
+  border-color: var(--color-warning);
+  color: var(--color-warning);
+}
+
+.pill--success {
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+/* ---------------------------------------------------------------------------
+   Pulsanti: grandi, distanziati, mai tagliati
+   ------------------------------------------------------------------------- */
 .btn {
-  font-weight: 650;
-  letter-spacing: 0.005em;
+  min-height: 48px;
+  height: auto;
+  white-space: normal;
+  border-width: 2px;
+  font-weight: 700;
+  letter-spacing: 0;
+  box-shadow: none;
+  text-transform: none;
 }
 
-.btn-primary,
-.btn-secondary,
-.btn-accent,
-.btn-neutral {
-  background-image:
-    linear-gradient(180deg, rgb(255 255 255 / 0.18), transparent 48%),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--btn-color, var(--color-primary)) 92%, white),
-      var(--btn-color, var(--color-primary)) 48%,
-      color-mix(in oklab, var(--btn-color, var(--color-primary)) 86%, black)
-    );
-  border-color: color-mix(in oklab, var(--btn-color, var(--color-primary)), black 14%);
-  box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.24),
-    0 12px 24px -15px color-mix(in oklab, var(--btn-color, var(--color-primary)) 70%, transparent);
+.btn:not(.btn-circle):not(.btn-square) {
+  padding-inline: 1rem;
 }
 
-@media (hover: hover) {
-  .btn-primary:hover,
-  .btn-secondary:hover,
-  .btn-accent:hover,
-  .btn-neutral:hover {
-    transform: translateY(-1px);
-    box-shadow:
-      inset 0 1px 0 rgb(255 255 255 / 0.28),
-      0 16px 28px -15px color-mix(in oklab, var(--btn-color, var(--color-primary)) 76%, transparent);
-  }
+.btn-primary {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-primary-content);
 }
 
-.btn-primary:active,
-.btn-secondary:active,
-.btn-accent:active,
-.btn-neutral:active {
-  transform: translateY(0);
+.btn-primary:hover {
+  background: color-mix(in oklab, var(--color-primary) 88%, black);
+  border-color: color-mix(in oklab, var(--color-primary) 88%, black);
+}
+
+.btn-outline {
+  border-color: var(--color-base-content);
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+}
+
+.btn-outline:hover {
+  background: var(--color-base-200);
+  border-color: var(--color-base-content);
+  color: var(--color-base-content);
+}
+
+.btn-ghost {
+  color: var(--color-base-content);
 }
 
 .input,
 .select,
 .textarea {
-  background-color: color-mix(in oklab, var(--color-base-100) 94%, var(--color-base-200));
-  border-color: color-mix(in oklab, var(--color-base-content) 16%, transparent);
-  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--color-base-content) 6%, transparent);
+  min-height: 48px;
+  border: 2px solid color-mix(in oklab, var(--color-base-content) 45%, transparent);
+  border-radius: 0.5rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  font-size: 1rem;
+  box-shadow: none;
 }
 
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 4px color-mix(in oklab, var(--color-primary) 18%, transparent);
 }
 
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
-  border-radius: 999px;
-  background: color-mix(in oklab, var(--color-base-100) 86%, var(--color-primary) 4%);
-  padding: 0.42rem 0.75rem;
-  color: color-mix(in oklab, var(--color-base-content) 76%, transparent);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition:
-    color 0.15s ease,
-    border-color 0.15s ease,
-    background-color 0.15s ease;
-}
-
-.chip:hover {
-  border-color: var(--color-primary);
-  background: color-mix(in oklab, var(--color-primary) 8%, var(--color-base-100));
-  color: var(--color-primary);
-}
-
-.icon-tile {
-  display: grid;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  place-items: center;
-  border: 1px solid color-mix(in oklab, var(--color-primary) 22%, transparent);
-  border-radius: 0.85rem;
-  color: var(--color-primary);
-  background: linear-gradient(
-    155deg,
-    color-mix(in oklab, var(--color-primary) 14%, var(--color-base-100)),
-    var(--color-base-100)
-  );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.7);
-}
-
-.trial-item {
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  border-radius: 0.9rem;
-  padding: 1rem;
-  background: linear-gradient(
-    180deg,
-    var(--color-base-100),
-    color-mix(in oklab, var(--color-base-200) 55%, var(--color-base-100))
-  );
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease,
-    transform 0.15s ease;
-}
-
-@media (hover: hover) {
-  .trial-item:hover {
-    border-color: color-mix(in oklab, var(--color-primary) 34%, transparent);
-    box-shadow: 0 16px 30px -26px color-mix(in oklab, var(--color-base-content) 60%, transparent);
-    transform: translateY(-1px);
-  }
-}
-
-.phone-number {
-  display: inline-block;
-  max-width: 100%;
-  margin-top: 0.75rem;
-  color: var(--color-primary);
-  font-size: clamp(1.35rem, 3vw, 1.7rem);
+.label-text {
   font-weight: 700;
-  letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
-  text-decoration: underline;
-  text-decoration-thickness: 0.08em;
-  text-decoration-color: color-mix(in oklab, var(--color-primary) 38%, transparent);
-  text-underline-offset: 0.18em;
-}
-
-.phone-number:hover {
-  text-decoration-color: currentColor;
 }
 
 /* ---------------------------------------------------------------------------
-   Segmented choices (native radio inputs = arrow keys work for free)
+   Schermata Oggi
    ------------------------------------------------------------------------- */
-.choice-group {
-  display: grid;
-  gap: 0.6rem;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-
-.choice-legend {
-  padding: 0;
-  color: color-mix(in oklab, var(--color-base-content) 70%, transparent);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.choice-hint {
-  margin-top: -0.2rem;
-  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
-  font-size: 0.82rem;
-}
-
-.choice-options {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.5rem), 1fr));
-  gap: 0.5rem;
-}
-
-.choice-options--vertical {
-  grid-template-columns: 1fr;
-}
-
-.choice-option {
-  position: relative;
-  display: block;
-  min-width: 0;
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 16%, transparent);
-  border-radius: 0.9rem;
-  background: color-mix(in oklab, var(--color-base-100) 92%, var(--color-base-200));
-  padding: 0.7rem 0.8rem;
-  cursor: pointer;
-  transition:
-    border-color 0.15s ease,
-    background-color 0.15s ease,
-    transform 0.15s ease;
-}
-
-.choice-option:hover {
-  border-color: color-mix(in oklab, var(--color-primary) 52%, transparent);
-  background: color-mix(in oklab, var(--color-primary) 6%, var(--color-base-100));
-}
-
-.choice-option:has(input:checked) {
-  border-color: var(--color-primary);
-  background: color-mix(in oklab, var(--color-primary) 9%, var(--color-base-100));
-  box-shadow: inset 0 0 0 1px var(--color-primary);
-}
-
-.choice-option:has(input:focus-visible) {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.choice-content {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 0.65rem;
-}
-
-.choice-text {
-  display: grid;
-  min-width: 0;
-  gap: 0.1rem;
-}
-
-.choice-label {
-  display: inline-flex;
-  min-width: 0;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4rem;
-  font-weight: 600;
-  line-height: 1.2;
-}
-
-.choice-short {
-  color: var(--color-primary);
-  font-size: 1.05em;
-  font-weight: 800;
-}
-
-.choice-description {
-  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
-  font-size: 0.78rem;
-  line-height: 1.3;
-}
-
-.choice-check {
-  display: grid;
-  flex: none;
-  width: 1.4rem;
-  height: 1.4rem;
-  margin-inline-start: auto;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--color-primary);
-  color: var(--color-primary-content);
-  opacity: 0;
-  transform: scale(0.8);
-  transition:
-    opacity 0.15s ease,
-    transform 0.15s ease;
-}
-
-.choice-option:has(input:checked) .choice-check {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.swatch-stack {
-  display: inline-flex;
-  flex: none;
-}
-
-.swatch {
-  width: 1.1rem;
-  height: 1.1rem;
-  border: 2px solid var(--color-base-100);
-  border-radius: 999px;
-  background: var(--swatch);
-  box-shadow: 0 0 0 1px color-mix(in oklab, var(--color-base-content) 22%, transparent);
-}
-
-.swatch + .swatch {
-  margin-inline-start: -0.35rem;
-}
-
-/* ---------------------------------------------------------------------------
-   Accessibility dialog
-   ------------------------------------------------------------------------- */
-.a11y-dialog {
-  width: min(34rem, calc(100vw - 2rem));
-  max-height: min(90vh, 52rem);
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
-  border-radius: clamp(1rem, 2.5vw, 1.5rem);
-  background: var(--color-base-100);
-  color: var(--color-base-content);
-  box-shadow:
-    0 32px 80px -30px rgb(15 23 42 / 0.55),
-    0 2px 10px rgb(15 23 42 / 0.12);
-}
-
-.a11y-dialog::backdrop {
-  background: rgb(15 23 42 / 0.55);
-  backdrop-filter: blur(4px);
-}
-
-.a11y-shell {
-  display: flex;
-  max-height: inherit;
-  flex-direction: column;
-}
-
-.a11y-header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-  border-bottom: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--color-primary) 6%, var(--color-base-100)),
-    var(--color-base-100)
-  );
-  padding: 1.1rem 1.25rem;
-}
-
-.a11y-icon {
-  display: grid;
-  flex: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  place-items: center;
-  border-radius: 0.8rem;
-  background: var(--color-primary);
-  color: var(--color-primary-content);
-  box-shadow: 0 10px 20px -14px color-mix(in oklab, var(--color-primary) 80%, transparent);
-}
-
-.a11y-body {
+.timeline {
   display: grid;
   gap: 1.25rem;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-  padding: 1.1rem 1.25rem;
 }
 
-.a11y-section {
-  display: grid;
-  gap: 0.7rem;
+.timeline__slot {
+  border-left: 5px solid var(--color-primary);
+  padding-left: 1rem;
 }
 
-.a11y-section-heading {
+.dose-card {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 0.7rem;
-}
-
-.a11y-section-icon {
-  display: grid;
-  flex: none;
-  width: 2rem;
-  height: 2rem;
-  place-items: center;
-  border-radius: 0.65rem;
-  background: color-mix(in oklab, var(--color-primary) 10%, var(--color-base-100));
-  color: var(--color-primary);
-}
-
-.a11y-section-heading h3 {
-  font-weight: 650;
-  line-height: 1.2;
-}
-
-.a11y-section-heading p {
-  font-size: 0.85rem;
-  color: color-mix(in oklab, var(--color-base-content) 64%, transparent);
-}
-
-.a11y-preview {
-  border: 1px dashed color-mix(in oklab, var(--color-base-content) 20%, transparent);
-  border-radius: 0.8rem;
-  background: color-mix(in oklab, var(--color-base-200) 60%, var(--color-base-100));
-  padding: 0.75rem 0.9rem;
-  font-size: 1rem;
-  line-height: 1.45;
-}
-
-.a11y-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
   gap: 1rem;
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 14%, transparent);
-  border-radius: 0.9rem;
-  background: color-mix(in oklab, var(--color-base-100) 92%, var(--color-base-200));
-  padding: 0.8rem 0.9rem;
+  border: 1.5px solid color-mix(in oklab, var(--color-base-content) 28%, transparent);
+  border-radius: 0.75rem;
+  background: var(--color-base-100);
+  padding: 1rem;
+}
+
+.dose-card__body {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+.done-button {
+  display: inline-flex;
+  width: 56px;
+  height: 56px;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-base-content);
+  border-radius: 999px;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
   cursor: pointer;
 }
 
-.a11y-future {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.7rem;
-  border: 1px dashed color-mix(in oklab, var(--color-base-content) 20%, transparent);
-  border-radius: 0.9rem;
-  background: color-mix(in oklab, var(--color-base-200) 45%, var(--color-base-100));
-  padding: 0.8rem 0.9rem;
+.done-button[aria-pressed="true"] {
+  border-color: var(--color-success);
+  background: var(--color-success);
+  color: var(--color-success-content);
 }
 
-.a11y-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 10%, transparent);
-  background: color-mix(in oklab, var(--color-base-200) 45%, var(--color-base-100));
-  padding: 0.9rem 1.25rem;
-}
-
-.shortcut-list {
-  display: grid;
-  gap: 0.55rem;
-}
-
-.shortcut-list > div {
-  display: grid;
-  grid-template-columns: minmax(7.5rem, auto) 1fr;
-  gap: 0.75rem;
-  align-items: baseline;
-}
-
-.shortcut-list dt {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-}
-
-.shortcut-list dd {
-  color: color-mix(in oklab, var(--color-base-content) 66%, transparent);
-  font-size: 0.85rem;
-}
-
-html:has(.a11y-dialog[open]) {
+.stock-bar {
+  height: 0.9rem;
   overflow: hidden;
+  border: 2px solid var(--color-base-content);
+  border-radius: 0.25rem;
+  background: var(--color-base-100);
+}
+
+.stock-bar__fill {
+  height: 100%;
+  background: var(--color-primary);
+}
+
+.stock-bar__fill--low {
+  background: var(--color-warning);
+}
+
+.note-box {
+  border: 1.5px solid color-mix(in oklab, var(--color-base-content) 28%, transparent);
+  border-radius: 0.5rem;
+  background: var(--color-base-200);
+  padding: 0.75rem 0.9rem;
 }
 
 /* ---------------------------------------------------------------------------
-   Leaflet map
+   Toast non invasivo
+   ------------------------------------------------------------------------- */
+.toast-banner {
+  position: fixed;
+  top: calc(var(--header-h) + 0.75rem);
+  left: 50%;
+  z-index: 120;
+  width: min(44rem, calc(100vw - 1.5rem));
+  transform: translateX(-50%);
+  border: 3px solid var(--color-base-content);
+  border-radius: 0.75rem;
+  background: var(--color-base-100);
+  color: var(--color-base-content);
+  padding: 0.9rem 1rem;
+  box-shadow: 0 12px 28px -18px rgb(15 23 42 / 0.55);
+}
+
+/* ---------------------------------------------------------------------------
+   Mappa
    ------------------------------------------------------------------------- */
 .map-shell {
   display: grid;
@@ -870,10 +605,10 @@ html:has(.a11y-dialog[open]) {
 
 .trial-map {
   width: 100%;
-  height: clamp(18rem, 42vw, 26rem);
+  height: clamp(18rem, 40vw, 24rem);
   min-height: 18rem;
-  border: 1px solid color-mix(in oklab, var(--color-base-content) 12%, transparent);
-  border-radius: 1rem;
+  border: 2px solid var(--color-base-content);
+  border-radius: 0.75rem;
   background: var(--color-base-200);
   z-index: 0;
 }
@@ -882,37 +617,28 @@ html:has(.a11y-dialog[open]) {
   background: var(--color-base-200);
   color: var(--color-base-content);
   font-family: inherit;
-  font-size: 0.875rem;
-}
-
-.leaflet-container:focus-visible {
-  outline: 3px solid var(--focus-ring);
-  outline-offset: 3px;
+  font-size: 0.9rem;
 }
 
 .leaflet-control-zoom a {
-  width: 2.25rem;
-  height: 2.25rem;
-  line-height: 2.25rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  line-height: 2.5rem;
   background: var(--color-base-100);
   color: var(--color-base-content);
   font-size: 1.25rem;
 }
 
-.leaflet-control-zoom a:hover {
-  background: var(--color-base-200);
-}
-
 .leaflet-popup-content-wrapper {
-  border-radius: 0.9rem;
+  border-radius: 0.5rem;
   background: var(--color-base-100);
   color: var(--color-base-content);
-  box-shadow: 0 18px 36px -20px rgb(15 23 42 / 0.45);
+  box-shadow: 0 10px 24px -16px rgb(15 23 42 / 0.45);
 }
 
 .leaflet-popup-content {
-  margin: 0.9rem 1rem;
-  font-size: 0.9rem;
+  margin: 0.8rem;
+  font-size: 0.95rem;
   line-height: 1.45;
 }
 
@@ -921,13 +647,9 @@ html:has(.a11y-dialog[open]) {
 }
 
 .leaflet-control-attribution {
-  background: color-mix(in oklab, var(--color-base-100) 82%, transparent);
+  background: color-mix(in oklab, var(--color-base-100) 88%, transparent);
   color: var(--color-base-content);
   font-size: 0.7rem;
-}
-
-.leaflet-control-attribution a {
-  color: var(--color-primary);
 }
 
 .trial-marker {
@@ -942,27 +664,17 @@ html:has(.a11y-dialog[open]) {
   place-items: center;
   border: 3px solid #ffffff;
   border-radius: 999px;
-  background: #005ab5;
+  background: #0b5ed7;
   color: #ffffff;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 800;
   line-height: 1;
-  box-shadow:
-    0 6px 16px -4px rgb(0 0 0 / 0.45),
-    0 0 0 1px rgb(0 0 0 / 0.12);
-}
-
-.map-hint {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-  color: color-mix(in oklab, var(--color-base-content) 62%, transparent);
-  font-size: 0.8rem;
+  box-shadow: 0 0 0 2px #0f172a;
 }
 
 .map-points {
   display: grid;
-  gap: 0.55rem;
+  gap: 0.75rem;
   padding: 0;
   list-style: none;
 }
@@ -970,9 +682,9 @@ html:has(.a11y-dialog[open]) {
 .map-point {
   display: flex;
   align-items: flex-start;
-  gap: 0.65rem;
-  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 9%, transparent);
-  padding-top: 0.55rem;
+  gap: 0.75rem;
+  border-top: 1px solid color-mix(in oklab, var(--color-base-content) 24%, transparent);
+  padding-top: 0.75rem;
 }
 
 .map-point:first-child {
@@ -982,150 +694,79 @@ html:has(.a11y-dialog[open]) {
 
 .map-point-number {
   display: grid;
+  width: 1.8rem;
+  height: 1.8rem;
   flex: none;
-  width: 1.65rem;
-  height: 1.65rem;
   place-items: center;
   border-radius: 999px;
-  background: #005ab5;
+  background: #0b5ed7;
   color: #ffffff;
-  font-size: 0.78rem;
+  font-size: 0.82rem;
   font-weight: 800;
 }
 
-.map-point a {
+.map-point a,
+.link {
   color: var(--color-primary);
   text-decoration: underline;
-  text-decoration-thickness: 0.07em;
+  text-decoration-thickness: 0.08em;
   text-underline-offset: 0.16em;
 }
 
-.map-point a:hover {
-  text-decoration-color: currentColor;
+/* ---------------------------------------------------------------------------
+   Lettura ad alta voce
+   ------------------------------------------------------------------------- */
+.tts-current {
+  outline: 4px solid var(--color-primary);
+  outline-offset: 4px;
+  background: #eff6ff;
 }
 
-.map-fallback {
-  border: 1px dashed color-mix(in oklab, var(--color-error) 40%, transparent);
-  border-radius: 0.8rem;
-  background: color-mix(in oklab, var(--color-error) 7%, var(--color-base-100));
-  padding: 0.75rem 0.9rem;
-  color: var(--color-error);
-  font-size: 0.85rem;
+html[data-contrast="high"] .tts-current {
+  outline: 4px solid #000000;
+  background: #ffffff;
 }
 
 /* ---------------------------------------------------------------------------
-   High contrast refinements
+   Alto contrasto e daltonismo: nessun effetto, bordi netti
    ------------------------------------------------------------------------- */
-html[data-palette="high-contrast"] .site-header,
-html[data-palette="high-contrast"] .site-footer {
-  background: var(--color-base-100);
-  backdrop-filter: none;
-  border-color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
-  border-width: 2px;
-}
-
-html[data-palette="high-contrast"] .gloss-card,
-html[data-palette="high-contrast"] .hero-glow,
-html[data-palette="high-contrast"] .trial-item,
-html[data-palette="high-contrast"] .a11y-dialog {
-  background: var(--color-base-100);
-  box-shadow: none;
-  border: 2px solid color-mix(in oklab, var(--color-base-content) 45%, transparent);
-}
-
-html[data-palette="high-contrast"] .gloss-card::before {
-  display: none;
-}
-
-html[data-palette="high-contrast"] .brand-mark {
-  color: var(--color-primary-content);
+html[data-contrast="high"] .gloss-card,
+html[data-contrast="high"] .panel,
+html[data-contrast="high"] .dose-card,
+html[data-contrast="high"] .note-box,
+html[data-contrast="high"] .toast-banner {
+  border: 2px solid #000000;
+  background: #ffffff;
   box-shadow: none;
 }
 
-html[data-palette="high-contrast"] .btn {
-  border-width: 2px;
+html[data-contrast="high"] .btn-primary,
+html[data-contrast="high"] .main-nav__link[aria-current="page"],
+html[data-contrast="high"] .a11y-control[aria-pressed="true"],
+html[data-contrast="high"] .a11y-control[aria-checked="true"] {
+  background: #000000;
+  border-color: #000000;
+  color: #ffffff;
 }
 
-html[data-palette="high-contrast"] .btn-primary,
-html[data-palette="high-contrast"] .btn-secondary,
-html[data-palette="high-contrast"] .btn-accent,
-html[data-palette="high-contrast"] .btn-neutral {
-  background-image: none;
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-primary-content);
-  box-shadow: none;
+html[data-contrast="high"] .stock-bar__fill {
+  background: #000000;
 }
 
-html[data-palette="high-contrast"] .btn-outline {
-  border-color: var(--color-base-content);
-  color: var(--color-base-content);
+html[data-contrast="high"] .eyebrow {
+  color: #000000;
 }
 
-html[data-palette="high-contrast"] .choice-option {
-  border-width: 2px;
-  border-color: color-mix(in oklab, var(--color-base-content) 55%, transparent);
-}
-
-html[data-palette="high-contrast"] .choice-option:has(input:checked) {
-  border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 2px var(--color-primary);
-}
-
-html[data-palette="high-contrast"] .icon-tile,
-html[data-palette="high-contrast"] .a11y-section-icon,
-html[data-palette="high-contrast"] .a11y-icon {
-  box-shadow: none;
+html[data-contrast="high"] .trial-marker__dot,
+html[data-contrast="high"] .map-point-number {
+  background: #000000;
+  color: #ffffff;
+  box-shadow: 0 0 0 2px #000000;
 }
 
 /* ---------------------------------------------------------------------------
-   Motion
+   Movimento
    ------------------------------------------------------------------------- */
-@media (prefers-reduced-motion: no-preference) {
-  .a11y-dialog[open] {
-    animation: dialog-in 0.22s ease-out;
-  }
-
-  .a11y-dialog[open]::backdrop {
-    animation: backdrop-in 0.22s ease-out;
-  }
-
-  .hero-glow {
-    animation: rise-in 0.5s ease both;
-  }
-}
-
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-@keyframes backdrop-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes rise-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 html[data-motion="reduced"] *,
 html[data-motion="reduced"] *::before,
 html[data-motion="reduced"] *::after {
@@ -1147,19 +788,24 @@ html[data-motion="reduced"] *::after {
 }
 
 /* ---------------------------------------------------------------------------
-   Small screens
+   Schermi piccoli
    ------------------------------------------------------------------------- */
 @media (max-width: 640px) {
-  .a11y-dialog {
-    width: 100%;
-    max-width: none;
-    max-height: 92vh;
-    margin: auto auto 0;
-    border-radius: 1.25rem 1.25rem 0 0;
+  .a11y-bar__inner {
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
   }
 
-  .shortcut-list > div {
-    grid-template-columns: 1fr;
-    gap: 0.2rem;
+  .a11y-group__label {
+    width: 100%;
+  }
+
+  .a11y-group {
+    width: 100%;
+  }
+
+  .a11y-control {
+    flex: 1 1 auto;
+    padding-inline: 0.5rem;
   }
 }

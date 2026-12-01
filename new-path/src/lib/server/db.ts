@@ -1,6 +1,7 @@
 import { Database } from 'bun:sqlite';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 export type DiseaseKey = 'sla' | 'diabete' | 'leucemia';
 
@@ -50,6 +51,9 @@ export type DiseaseSummary = {
   name: string;
   isRare: boolean;
   exemptionCode: string;
+  exemptionName: string;
+  exemptionSource: string;
+  exemptionNote: string;
 };
 
 export type DbStats = {
@@ -102,26 +106,19 @@ const DISEASE_SEED: Array<{
   },
   {
     key: 'diabete',
-    name: 'Diabete mellito',
+    name: 'Diabete di tipo 1',
     isRare: false,
     exemptionCode: '013',
     exemptionName: 'Esenzione diabete mellito',
     exemptionSource: 'DM 329/1999 / DPCM LEA, codice 013',
     includePatterns: [
-      'diabete',
-      'diabetico',
-      'diabetica',
-      'diabetici',
-      'diabetiche',
+      'diabete di tipo 1',
+      'diabete tipo 1',
+      'diabete mellito di tipo 1',
+      'dt1',
       't1d',
-      't2d',
     ],
-    excludePatterns: [
-      'non diabetica',
-      'non diabetico',
-      'non causata da diabete',
-      'senza diabete',
-    ],
+    excludePatterns: ['non diabetica', 'non diabetico', 'senza diabete'],
   },
   {
     key: 'leucemia',
@@ -175,7 +172,9 @@ const EXPECTED_HEADER = [
   'RICHIEDENTE',
 ] as const;
 
-const DEFAULT_CSV_PATH = 'datasets/20250103_sc_approvate.csv';
+const DEFAULT_CSV_PATH = fileURLToPath(
+  new URL('../../../datasets/20250103_sc_approvate.csv', import.meta.url),
+);
 const DEFAULT_DATABASE_PATH = './app.sqlite';
 
 // ---------------------------------------------------------------------------
@@ -533,15 +532,17 @@ export function listDiseases(): DiseaseSummary[] {
         name: string;
         is_rare: number;
         exemption_code: string;
+        exemption_name: string;
+        exemption_source: string;
       },
       []
     >(
-      `SELECT key, name, is_rare, exemption_code
+      `SELECT key, name, is_rare, exemption_code, exemption_name, exemption_source
        FROM diseases
        ORDER BY CASE key
-         WHEN 'sla' THEN 1
-         WHEN 'diabete' THEN 2
-         WHEN 'leucemia' THEN 3
+         WHEN 'diabete' THEN 1
+         WHEN 'leucemia' THEN 2
+         WHEN 'sla' THEN 3
          ELSE 4
        END`,
     )
@@ -552,7 +553,77 @@ export function listDiseases(): DiseaseSummary[] {
     name: row.name,
     isRare: row.is_rare === 1,
     exemptionCode: row.exemption_code,
+    exemptionName: row.exemption_name,
+    exemptionSource: row.exemption_source,
+    exemptionNote: EXEMPTION_NOTE,
   }));
+}
+
+export type StudyDetail = {
+  eudract: string;
+  title: string;
+  acronym: string | null;
+  condition: string | null;
+  area: string | null;
+  phase: string | null;
+  sponsor: string | null;
+  contactEmail: string | null;
+  centers: Array<{ name: string; region: string | null; warning: string | null }>;
+};
+
+export function getStudyByEudract(eudract: string): StudyDetail | null {
+  const { db } = getDb();
+
+  const study = db
+    .query<
+      {
+        eudract: string;
+        title: string;
+        acronym: string | null;
+        condition: string | null;
+        area: string | null;
+        phase: string | null;
+        sponsor: string | null;
+        contact_email: string | null;
+      },
+      [string]
+    >(
+      `SELECT eudract, title, acronym, condition_text AS condition, area, phase,
+              sponsor, contact_email
+       FROM studies
+       WHERE eudract = ?`,
+    )
+    .get(eudract);
+
+  if (!study) return null;
+
+  const centers = db
+    .query<{ name: string; region: string | null; warning: string | null }, [string]>(
+      `SELECT center_name AS name, center_region AS region, center_warning AS warning
+       FROM study_centers
+       WHERE study_id = (SELECT id FROM studies WHERE eudract = ?)
+       ORDER BY center_region COLLATE NOCASE, center_name COLLATE NOCASE`,
+    )
+    .all(eudract);
+
+  return {
+    eudract: study.eudract,
+    title: study.title,
+    acronym: study.acronym,
+    condition: study.condition,
+    area: study.area,
+    phase: study.phase,
+    sponsor: study.sponsor,
+    contactEmail: study.contact_email,
+    centers,
+  };
+}
+
+/** Importa il CSV AIFA la prima volta che il server viene usato. */
+export function ensureImported(): ImportReport | null {
+  const stats = getDbStats();
+  if (stats.studies > 0) return null;
+  return importApprovedStudies();
 }
 
 export function getDbStats(): DbStats {

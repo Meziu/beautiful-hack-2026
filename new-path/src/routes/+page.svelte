@@ -1,333 +1,424 @@
 <script lang="ts">
   import {
-    ArrowRight,
+    AlertTriangle,
+    Bell,
+    Check,
     CircleCheck,
     Clock,
-    MapPin,
-    PersonWheelchair,
-    Phone,
-    Route,
-    Search,
-    Sparkles,
-    Stethoscope
+    Package,
+    Plus,
+    Trash2
   } from '@lucide/svelte';
-  import { prefs } from '#lib/a11y.svelte.js';
-  import Button from '#lib/components/Button.svelte';
-  import CalendarCard from '#lib/components/CalendarCard.svelte';
-  import Card from '#lib/components/Card.svelte';
-  import Map from '#lib/components/Map.svelte';
-  import PhoneCard from '#lib/components/PhoneCard.svelte';
+  import { onDestroy, onMount } from 'svelte';
+  import {
+    THERAPY_SLOTS,
+    todayKey,
+    user,
+    type TherapyEntry,
+    type TherapySlot
+  } from '#lib/user.svelte.js';
 
-  let condition = $state('');
-  let searchStatus = $state('');
+  let { data } = $props();
 
-  const suggestions = ['Type 2 diabetes', 'Migraine', 'Asthma'];
+  let formOpen = $state(false);
+  let form = $state({
+    nome: '',
+    slot: 'Mattina' as TherapySlot,
+    ora: '08:00',
+    giorniScorta: 30,
+    note: '',
+    scadenza: ''
+  });
 
-  const trials = [
-    {
-      title: 'A study of daily oral therapy for type 2 diabetes',
-      phase: 'Phase 2',
-      status: 'Recruiting',
-      site: 'Mass General Brigham',
-      distance: '1.2 mi',
-      visits: '4 visits over 12 weeks',
-      tags: 'Type 2 diabetes · Adults 18–75',
-      phone: '+1 (617) 555-0142'
-    },
-    {
-      title: 'Migraine prevention with a monthly injection',
-      phase: 'Phase 3',
-      status: 'Recruiting',
-      site: 'Brigham and Women’s Hospital',
-      distance: '2.4 mi',
-      visits: '6 visits over 6 months',
-      tags: 'Migraine · Adults 18–65',
-      phone: '+1 (617) 555-0188'
-    },
-    {
-      title: 'Asthma control with a new inhaled combination',
-      phase: 'Phase 2',
-      status: 'Recruiting',
-      site: 'Boston Medical Center',
-      distance: '3.1 mi',
-      visits: '5 visits over 16 weeks',
-      tags: 'Asthma · Adults 18–70',
-      phone: '+1 (617) 555-0124'
-    }
-  ];
+  let toast = $state<{ title: string; text: string } | null>(null);
+  let toastTimer: ReturnType<typeof setTimeout> | null = null;
+  const reminded = new Set<string>();
 
-  const points = [
-    {
-      id: 'mgh',
-      name: 'Mass General Brigham',
-      address: '55 Fruit St, Boston, MA',
-      lat: 42.3631,
-      lng: -71.0685,
-      phone: '+1 (617) 555-0142',
-      note: 'Site 01 · 1.2 mi · Diabetes study'
-    },
-    {
-      id: 'bmc',
-      name: 'Boston Medical Center',
-      address: '1 Boston Medical Center Pl, Boston, MA',
-      lat: 42.3355,
-      lng: -71.072,
-      phone: '+1 (617) 555-0124',
-      note: 'Site 02 · 3.1 mi · Asthma study'
-    },
-    {
-      id: 'bwh',
-      name: 'Brigham and Women’s Hospital',
-      address: '75 Francis St, Boston, MA',
-      lat: 42.3358,
-      lng: -71.1069,
-      phone: '+1 (617) 555-0188',
-      note: 'Site 03 · 2.4 mi · Migraine study'
-    }
-  ];
+  const today = new Date();
+  const dateLabel = new Intl.DateTimeFormat('it-IT', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long'
+  }).format(today);
 
-  const route: Array<[number, number]> = [
-    [42.355, -71.0656],
-    [42.3631, -71.0685],
-    [42.3355, -71.072],
-    [42.3358, -71.1069]
-  ];
+  const diseaseName = $derived(
+    data.diseases.find((disease) => disease.key === user.profile.patologia)?.name ??
+      'Diabete di tipo 1'
+  );
 
-  function announceSearch(query: string) {
-    const trimmed = query.trim();
-    searchStatus = trimmed
-      ? `Showing demo studies for “${trimmed}” near Boston.`
-      : 'Showing all demo studies near Boston.';
+  const grouped = $derived(
+    THERAPY_SLOTS.map((slot) => ({
+      slot,
+      entries: user.therapies
+        .filter((entry) => entry.slot === slot)
+        .sort((a, b) => a.ora.localeCompare(b.ora))
+    })).filter((group) => group.entries.length > 0)
+  );
+
+  const doneToday = $derived(user.therapies.filter((entry) => entry.ultimaConferma === todayKey()).length);
+  const lowStock = $derived(user.therapies.filter((entry) => entry.giorniScorta <= 5));
+
+  function formatDate(value: string): string {
+    if (!value) return '';
+    const parsed = new Date(`${value}T12:00:00`);
+    if (Number.isNaN(parsed.getTime())) return value;
+    return new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+      parsed
+    );
   }
 
-  function handleSearch(event: SubmitEvent) {
+  function dismissToast() {
+    toast = null;
+    if (toastTimer) clearTimeout(toastTimer);
+  }
+
+  function showToast(title: string, text: string, gentleSound = false) {
+    toast = { title, text };
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(dismissToast, 10_000);
+    if (gentleSound) playGentleSound();
+  }
+
+  function playGentleSound() {
+    try {
+      const AudioContextClass = window.AudioContext;
+      const context = new AudioContextClass();
+      const oscillator = context.createOscillator();
+      const gain = context.createGain();
+      oscillator.frequency.value = 660;
+      oscillator.type = 'sine';
+      gain.gain.value = 0.025;
+      oscillator.connect(gain);
+      gain.connect(context.destination);
+      oscillator.start();
+      oscillator.stop(context.currentTime + 0.18);
+      oscillator.onended = () => void context.close();
+    } catch {
+      // Il browser può bloccare l'audio finché non c'è un tocco. Il toast resta.
+    }
+  }
+
+  function checkReminders() {
+    if (!user.hydrated) return;
+
+    const now = new Date();
+    const nowMinutes = now.getHours() * 60 + now.getMinutes();
+    const dateKey = todayKey(now);
+
+    for (const entry of user.therapies) {
+      if (entry.ultimaConferma === dateKey) continue;
+      const [hours, minutes] = entry.ora.split(':').map(Number);
+      const dueMinutes = hours * 60 + minutes;
+      const key = `${dateKey}:${entry.id}:dose`;
+      if (nowMinutes >= dueMinutes && nowMinutes - dueMinutes <= 15 && !reminded.has(key)) {
+        reminded.add(key);
+        showToast(
+          `È ora di ${entry.nome}`,
+          `Fascia ${entry.slot.toLowerCase()}, ore ${entry.ora}. Conferma con il pulsante “Fatto”.`,
+          true
+        );
+        return;
+      }
+    }
+
+    const low = user.therapies.find((entry) => entry.giorniScorta <= 5);
+    if (low) {
+      const key = `${dateKey}:${low.id}:stock`;
+      if (!reminded.has(key)) {
+        reminded.add(key);
+        showToast(
+          `Scorta bassa: ${low.nome}`,
+          low.giorniScorta <= 0
+            ? 'La scorta risulta esaurita. Contatta la farmacia.'
+            : `Rimangono ${low.giorniScorta} giorni di terapia. Programma il rifornimento.`,
+          true
+        );
+      }
+    }
+  }
+
+  function addTherapy(event: SubmitEvent) {
     event.preventDefault();
-    announceSearch(condition);
+    const name = form.nome.trim();
+    if (!name) return;
+
+    user.addTherapy({
+      nome: name,
+      slot: form.slot,
+      ora: form.ora || '08:00',
+      giorniScorta: Math.max(0, Number(form.giorniScorta) || 0),
+      note: form.note.trim(),
+      scadenza: form.scadenza
+    });
+
+    form = { nome: '', slot: 'Mattina', ora: '08:00', giorniScorta: 30, note: '', scadenza: '' };
+    formOpen = false;
+    showToast('Terapia aggiunta', 'La giornata è aggiornata e salvata automaticamente.');
   }
 
-  function pickSuggestion(suggestion: string) {
-    condition = suggestion;
-    announceSearch(suggestion);
+  function stockWidth(entry: TherapyEntry): number {
+    return Math.max(3, Math.min(100, (entry.giorniScorta / 30) * 100));
   }
+
+  onMount(() => {
+    const firstCheck = setTimeout(checkReminders, 1200);
+    const interval = setInterval(checkReminders, 60_000);
+    return () => {
+      clearTimeout(firstCheck);
+      clearInterval(interval);
+    };
+  });
+
+  onDestroy(() => {
+    if (toastTimer) clearTimeout(toastTimer);
+  });
 </script>
 
 <svelte:head>
-  <title>NewPath — Find a clinical trial near you</title>
-  <meta
-    name="description"
-    content="NewPath is an accessible proof of concept for finding clinical trials, viewing sites on a map, calling study teams, and adding visits to your calendar."
-  />
+  <title>Oggi — NewPath</title>
 </svelte:head>
 
-<section class="hero-glow overflow-hidden rounded-3xl border border-base-300/70 p-6 sm:p-10">
-  <div class="max-w-3xl">
-    <p class="eyebrow">
-      <Sparkles size={14} aria-hidden="true" />
-      Clinical trials, made human
-    </p>
-    <h1 class="hero-title mt-3 font-semibold tracking-tight">
-      Find a trial near you — without the guesswork.
-    </h1>
-    <p class="mt-4 max-w-2xl text-lg text-base-content/70">
-      Search recruiting studies, see every site on a map, call the study team, and add your
-      visit to Google or Apple Calendar.
-    </p>
-  </div>
-
-  <form class="mt-6 grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]" onsubmit={handleSearch}>
-    <div class="relative min-w-0">
-      <label class="sr-only" for="trial-search">Condition or study</label>
-      <Search
-        class="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-base-content/50"
-        size={20}
-        aria-hidden="true"
-      />
-      <input
-        id="trial-search"
-        class="input input-lg w-full pl-12"
-        placeholder="Condition, e.g. type 2 diabetes"
-        bind:value={condition}
-        autocomplete="off"
-        aria-keyshortcuts="/"
-        aria-describedby="search-hint"
-      />
-    </div>
-    <Button type="submit" size="lg" class="gap-2">
-      <Search size={18} aria-hidden="true" />
-      Find trials
-    </Button>
-  </form>
-
-  <p id="search-hint" class="mt-2 text-sm text-base-content/60">
-    Demo data only. Press <kbd class="kbd kbd-xs">/</kbd> to jump back to search.
-  </p>
-
-  <div class="mt-4 flex flex-wrap items-center gap-2">
-    <span class="text-sm font-medium">Try:</span>
-    {#each suggestions as suggestion}
-      <button type="button" class="chip" onclick={() => pickSuggestion(suggestion)}>
-        {suggestion}
+{#if toast}
+  <div class="toast-banner" role="status" aria-live="polite" aria-atomic="true">
+    <div class="flex items-start gap-3">
+      <Bell class="mt-0.5 shrink-0" size={24} aria-hidden="true" />
+      <div class="min-w-0 flex-1">
+        <p class="font-bold">{toast.title}</p>
+        <p class="mt-1 text-sm">{toast.text}</p>
+      </div>
+      <button type="button" class="btn btn-outline btn-sm" onclick={dismissToast}>
+        Ho capito
       </button>
-    {/each}
+    </div>
   </div>
+{/if}
 
-  <p class="mt-3 min-h-5 text-sm text-base-content/70" role="status" aria-live="polite">
-    {searchStatus}
+<header>
+  <p class="eyebrow" data-tts>Oggi · {dateLabel}</p>
+  <h1 class="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" data-tts>
+    La giornata in un colpo d'occhio
+  </h1>
+  <p class="lead mt-3 max-w-2xl" data-tts>
+    Terapie, insulina, scorte e note per la farmacia. Tutto su una sola colonna e sempre
+    salvato su questo dispositivo.
   </p>
+  <p class="mt-2 flex flex-wrap items-center gap-2 text-sm">
+    <span class="pill pill--info">Patologia seguita: {diseaseName}</span>
+    <a class="link text-sm" href="/diritti">Vedi i tuoi diritti</a>
+  </p>
+</header>
+
+<section class="grid gap-3 sm:grid-cols-3" aria-label="Riepilogo di oggi">
+  <div class="panel p-4" data-tts>
+    <p class="flex items-center gap-2 text-sm font-bold">
+      <Package size={18} aria-hidden="true" /> Terapie in piano
+    </p>
+    <p class="mt-1 text-2xl font-bold">{user.therapies.length}</p>
+  </div>
+  <div class="panel p-4" data-tts>
+    <p class="flex items-center gap-2 text-sm font-bold">
+      <CircleCheck size={18} aria-hidden="true" /> Confermate oggi
+    </p>
+    <p class="mt-1 text-2xl font-bold">{doneToday} di {user.therapies.length}</p>
+  </div>
+  <div class="panel p-4" data-tts>
+    <p class="flex items-center gap-2 text-sm font-bold">
+      <AlertTriangle size={18} aria-hidden="true" /> Scorte basse
+    </p>
+    <p class="mt-1 text-2xl font-bold">{lowStock.length}</p>
+  </div>
 </section>
 
-<div id="trials" class="mt-8 flex flex-wrap items-end justify-between gap-3">
-  <div>
-    <p class="eyebrow">Boston, MA · 50 mile radius</p>
-    <h2 class="mt-1 text-2xl font-semibold tracking-tight">
-      3 recruiting studies match your search
-    </h2>
-  </div>
-  <span class="badge badge-success badge-lg gap-2">
-    <span class="size-2 rounded-full bg-current" aria-hidden="true"></span>
-    Recruiting now
-  </span>
-</div>
-
-<div class="mt-4 grid items-start gap-4 lg:grid-cols-[minmax(0,1.55fr)_minmax(19rem,1fr)]">
-  <div class="min-w-0 space-y-4">
-    <Card
-      id="map"
-      eyebrow="See it on a map"
-      title="Trial sites near Boston"
-      description="Numbered pins match the list under the map. The blue line is a suggested route between sites."
+<section aria-labelledby="timeline-title">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 id="timeline-title" class="text-2xl font-bold" data-tts>Timeline di oggi</h2>
+    <button
+      type="button"
+      class="btn btn-primary gap-2"
+      aria-expanded={formOpen}
+      aria-controls="therapy-form"
+      onclick={() => (formOpen = !formOpen)}
     >
-      <Map {points} {route} label="Map of clinical trial sites near Boston" />
+      <Plus size={20} aria-hidden="true" />
+      {formOpen ? 'Chiudi modulo' : 'Aggiungi terapia'}
+    </button>
+  </div>
 
-      <div class="mt-3 flex flex-wrap gap-2">
-        <a
-          class="btn btn-outline btn-sm gap-2"
-          href="https://www.google.com/maps/dir/?api=1&origin=Current+Location&destination=42.3631,-71.0685&travelmode=transit"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Route size={16} aria-hidden="true" />
-          Open route in Google Maps
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
-        <a
-          class="btn btn-ghost btn-sm gap-2"
-          href="https://maps.apple.com/?daddr=42.3631,-71.0685"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <MapPin size={16} aria-hidden="true" />
-          Apple Maps
-          <span class="sr-only">(opens in a new tab)</span>
-        </a>
+  {#if formOpen}
+    <form
+      id="therapy-form"
+      class="panel mt-4 grid gap-4 p-4 sm:p-5"
+      onsubmit={addTherapy}
+      aria-label="Aggiungi una terapia alla giornata"
+    >
+      <div class="grid gap-2">
+        <label class="label-text" for="therapy-name">Nome del farmaco o della terapia</label>
+        <input
+          id="therapy-name"
+          class="input w-full"
+          bind:value={form.nome}
+          required
+          autocomplete="off"
+          placeholder="Es. insulina basale"
+        />
       </div>
-    </Card>
 
-    <Card
-      id="trial-list"
-      eyebrow="Demo results"
-      title="Studies that may fit"
-      description="Sample data for the proof of concept. Always confirm eligibility with the study team."
-    >
-      <ul class="grid gap-3" aria-label="Demo clinical trials">
-        {#each trials as trial, index}
-          <li class="trial-item">
-            <div class="flex flex-wrap items-start justify-between gap-3">
-              <div class="min-w-0">
-                <p class="text-xs font-semibold uppercase tracking-wide text-primary">
-                  #{index + 1} · {trial.phase}
-                </p>
-                <h3 class="mt-1 text-base font-semibold leading-snug">{trial.title}</h3>
-                <p class="mt-1 text-sm text-base-content/70">
-                  {trial.site} · {trial.distance} away
-                </p>
-              </div>
-              <span class="badge badge-success gap-1">
-                <CircleCheck size={14} aria-hidden="true" />
-                {trial.status}
-              </span>
-            </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-2">
+          <label class="label-text" for="therapy-slot">Fascia oraria</label>
+          <select id="therapy-slot" class="select w-full" bind:value={form.slot}>
+            {#each THERAPY_SLOTS as slot}
+              <option value={slot}>{slot}</option>
+            {/each}
+          </select>
+        </div>
+        <div class="grid gap-2">
+          <label class="label-text" for="therapy-time">Orario</label>
+          <input id="therapy-time" class="input w-full" type="time" bind:value={form.ora} required />
+        </div>
+      </div>
 
-            <div class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-sm text-base-content/70">
-              <span class="inline-flex items-center gap-1.5">
-                <Clock size={15} aria-hidden="true" />
-                {trial.visits}
-              </span>
-              <span class="inline-flex items-center gap-1.5">
-                <Stethoscope size={15} aria-hidden="true" />
-                {trial.tags}
-              </span>
-            </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid gap-2">
+          <label class="label-text" for="therapy-stock">Giorni di terapia rimasti</label>
+          <input
+            id="therapy-stock"
+            class="input w-full"
+            type="number"
+            min="0"
+            max="365"
+            bind:value={form.giorniScorta}
+          />
+        </div>
+        <div class="grid gap-2">
+          <label class="label-text" for="therapy-expiry">Scadenza confezione aperta</label>
+          <input id="therapy-expiry" class="input w-full" type="date" bind:value={form.scadenza} />
+        </div>
+      </div>
 
-            <div class="mt-4 flex flex-wrap gap-2">
-              <a class="btn btn-primary btn-sm gap-2" href="#map">
-                View on map
-                <ArrowRight size={15} aria-hidden="true" />
-              </a>
-              <a class="btn btn-outline btn-sm gap-2" href={`tel:${trial.phone.replace(/[^\d+]/g, '')}`}>
-                <Phone size={15} aria-hidden="true" />
-                Call site
-              </a>
-            </div>
-          </li>
-        {/each}
-      </ul>
-    </Card>
-  </div>
+      <div class="grid gap-2">
+        <label class="label-text" for="therapy-note">Note d'acquisto e farmacia</label>
+        <textarea
+          id="therapy-note"
+          class="textarea w-full"
+          rows="2"
+          bind:value={form.note}
+          placeholder="Es. serve ricetta del piano terapeutico"
+        ></textarea>
+      </div>
 
-  <aside class="min-w-0 space-y-4" aria-label="Study contact and visit tools">
-    <PhoneCard
-      name="Brigham study team"
-      number="+1 (617) 555-0142"
-      description="A real person can walk you through eligibility and next steps."
-      hours="Mon–Fri · 8:00am–6:00pm ET"
-    />
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" class="btn btn-primary gap-2">
+          <Plus size={18} aria-hidden="true" /> Aggiungi alla giornata
+        </button>
+        <button type="button" class="btn btn-outline" onclick={() => (formOpen = false)}>
+          Annulla
+        </button>
+      </div>
+    </form>
+  {/if}
 
-    <CalendarCard
-      title="Screening visit"
-      start="2026-12-08T10:00:00-05:00"
-      durationMinutes={60}
-      location="Mass General Brigham · 55 Fruit St, Boston, MA"
-      description="Bring a photo ID, a medication list, and a support person if you’d like."
-      timeZone="America/New_York"
-      reminderMinutes={60}
-    />
-
-    <Card
-      id="accessibility"
-      eyebrow="Built in"
-      title="Make it yours"
-      description="Text size, colorblind-safe palettes, and keyboard-first controls are available on every screen."
-    >
-      <ul class="grid gap-3 text-sm">
-        <li class="flex gap-2.5">
-          <CircleCheck class="mt-0.5 shrink-0 text-success" size={17} aria-hidden="true" />
-          <span>Text size from compact to extra large, with layouts that reflow instead of overlapping.</span>
-        </li>
-        <li class="flex gap-2.5">
-          <CircleCheck class="mt-0.5 shrink-0 text-success" size={17} aria-hidden="true" />
-          <span>Colorblind-safe palettes with stronger contrast for deuteranopia, protanopia, and tritanopia.</span>
-        </li>
-        <li class="flex gap-2.5">
-          <CircleCheck class="mt-0.5 shrink-0 text-success" size={17} aria-hidden="true" />
-          <span>Arrow-key selection in every group, visible focus rings, a skip link, and a <kbd class="kbd kbd-xs">/</kbd> search shortcut.</span>
-        </li>
-      </ul>
-
-      <Button
-        type="button"
-        variant="outline"
-        class="mt-4 w-full gap-2"
-        onclick={() => prefs.openPanel()}
-      >
-        <PersonWheelchair size={17} aria-hidden="true" />
-        Open accessibility settings
-      </Button>
-
-      <p class="text-xs text-base-content/60">
-        Voice narration for maps and result cards is planned, and every control already works
-        with system screen readers.
+  {#if user.therapies.length === 0}
+    <div class="panel mt-4 p-5" data-tts>
+      <p class="text-lg font-bold">Nessuna terapia inserita</p>
+      <p class="muted mt-2">
+        Aggiungi la prima terapia con il pulsante qui sopra. Non ci sono dati inventati: la
+        giornata contiene solo ciò che inserisci tu.
       </p>
-    </Card>
-  </aside>
-</div>
+    </div>
+  {:else}
+    <div class="timeline mt-4">
+      {#each grouped as group}
+        <section class="timeline__slot" aria-labelledby={`slot-${group.slot}`}>
+          <h3 id={`slot-${group.slot}`} class="flex items-center gap-2 text-xl font-bold" data-tts>
+            <Clock size={20} aria-hidden="true" />
+            {group.slot}
+          </h3>
+
+          <div class="mt-3 grid gap-4">
+            {#each group.entries as entry (entry.id)}
+              <article class="dose-card" data-tts>
+                <div class="dose-card__body">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h4 class="text-lg font-bold">{entry.nome}</h4>
+                    <span class="pill">{entry.ora}</span>
+                    {#if entry.ultimaConferma === todayKey()}
+                      <span class="pill pill--success">
+                        <Check size={14} aria-hidden="true" /> Confermata
+                      </span>
+                    {/if}
+                  </div>
+
+                  <div class="mt-3">
+                    <p class="flex items-center justify-between gap-2 text-sm font-bold">
+                      <span>
+                        {entry.giorniScorta <= 0
+                          ? 'Scorta esaurita'
+                          : `Rimangono ${entry.giorniScorta} giorni di terapia`}
+                      </span>
+                      {#if entry.giorniScorta <= 5}
+                        <span class="pill pill--warning">
+                          <AlertTriangle size={14} aria-hidden="true" /> Scorta bassa
+                        </span>
+                      {/if}
+                    </p>
+                    <div
+                      class="stock-bar mt-2"
+                      role="progressbar"
+                      aria-valuemin={0}
+                      aria-valuemax={30}
+                      aria-valuenow={entry.giorniScorta}
+                      aria-label={`Giorni di terapia rimasti per ${entry.nome}`}
+                    >
+                      <div
+                        class={`stock-bar__fill ${entry.giorniScorta <= 5 ? 'stock-bar__fill--low' : ''}`}
+                        style={`width: ${stockWidth(entry)}%`}
+                      ></div>
+                    </div>
+                  </div>
+
+                  <div class="note-box mt-3">
+                    <p class="text-sm font-bold">Note d'acquisto e scadenze</p>
+                    <p class="mt-1 text-sm">
+                      {entry.note || 'Nessuna nota. Aggiungi qui le istruzioni della farmacia.'}
+                    </p>
+                    {#if entry.scadenza}
+                      <p class="mt-1 text-sm">
+                        Confezione aperta: scade il <strong>{formatDate(entry.scadenza)}</strong>.
+                      </p>
+                    {/if}
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-start gap-3">
+                  <button
+                    type="button"
+                    class="done-button gap-2"
+                    aria-pressed={entry.ultimaConferma === todayKey()}
+                    aria-label={`Segna ${entry.nome} delle ${entry.ora} come fatto`}
+                    onclick={() => user.toggleDone(entry.id)}
+                  >
+                    <Check size={24} aria-hidden="true" />
+                    Fatto
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-outline btn-sm gap-1"
+                    onclick={() => user.removeTherapy(entry.id)}
+                    aria-label={`Rimuovi ${entry.nome}`}
+                  >
+                    <Trash2 size={16} aria-hidden="true" /> Rimuovi
+                  </button>
+                </div>
+              </article>
+            {/each}
+          </div>
+        </section>
+      {/each}
+    </div>
+  {/if}
+</section>
+
+<p class="muted text-sm" role="status" aria-live="polite">
+  Salvataggio automatico attivo. Le modifiche restano su questo dispositivo.
+</p>

@@ -1,44 +1,27 @@
 <!doctype html>
-<html lang="en" data-text-size="md" data-palette="default">
+<html lang="it" data-text-size="md" data-contrast="standard" data-colorblind="false" data-motion="standard">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="text-scale" content="scale" />
-		<meta name="theme-color" content="#c8102e" />
+		<meta name="theme-color" content="#f8fafc" />
 		<link rel="icon" href="%sveltekit.assets%/favicon.svg" />
 		<script>
-			// Apply accessibility preferences before first paint to avoid a flash
-			// of default styling. Keep this tiny and dependency-free.
+			// Applica le preferenze prima del primo paint, senza flash di stile.
 			(function () {
 				try {
 					var stored = JSON.parse(localStorage.getItem('newpath:a11y') || 'null') || {};
-					var textSizes = ['sm', 'md', 'lg', 'xl'];
-					var palettes = [
-						'default',
-						'deuteranopia',
-						'protanopia',
-						'tritanopia',
-						'high-contrast'
-					];
-					var themeColors = {
-						default: '#c8102e',
-						deuteranopia: '#005ab5',
-						protanopia: '#004e8c',
-						tritanopia: '#a3125b',
-						'high-contrast': '#080808'
-					};
-					var textSize = textSizes.indexOf(stored.textSize) >= 0 ? stored.textSize : 'md';
-					var palette = palettes.indexOf(stored.palette) >= 0 ? stored.palette : 'default';
+					var textSizes = ['md', 'lg', 'xl'];
 					var root = document.documentElement;
 
-					root.dataset.textSize = textSize;
-					root.dataset.palette = palette;
+					root.dataset.textSize = textSizes.indexOf(stored.textSize) >= 0 ? stored.textSize : 'md';
+					root.dataset.contrast = stored.highContrast ? 'high' : 'standard';
+					root.dataset.colorblind = stored.colorblind ? 'true' : 'false';
 					root.dataset.motion = stored.reduceMotion ? 'reduced' : 'standard';
 
 					var themeMeta = document.querySelector('meta[name="theme-color"]');
-					if (themeMeta) themeMeta.setAttribute('content', themeColors[palette] || '#c8102e');
+					if (themeMeta) themeMeta.setAttribute('content', stored.highContrast ? '#ffffff' : '#f8fafc');
 				} catch (error) {
-					// Private browsing or blocked storage should never blank the page.
+					// Storage bloccato: restano i valori predefiniti.
 				}
 			})();
 		</script>
