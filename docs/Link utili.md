@@ -1,2 +1,0 @@
-
-### Responsabili di Farmacovigilanza

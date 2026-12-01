@@ -10,6 +10,6 @@
 ### Implementazione di codice
 - ogni link, pulsante e controllo sia raggiungibile e attivabile tramite `Tab`, `Shift + Tab`, `Invio`, `Spazio` e tasti freccia
 - verificando che l'elemento attivo non resti coperto da header fissi o banner
-- Table of content 
+- Menu ad hamburger
 - Cambiare colore da bianco a nero
-- 
+- Scaling dell'interfaccia
