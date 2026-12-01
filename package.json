@@ -1,0 +1,12 @@
+{
+  "name": "beautiful-hack-2026",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "db:import": "bun run scripts/db-cli.ts import",
+    "db:check": "bun run scripts/db-cli.ts check",
+    "dev": "bun --bun vite dev",
+    "build": "bun --bun vite build"
+  }
+}
